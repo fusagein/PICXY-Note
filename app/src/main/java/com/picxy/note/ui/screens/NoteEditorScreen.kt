@@ -493,33 +493,24 @@ fun NoteEditorScreen(
             }
             ToolbarChip(iconRes = R.drawable.ic_tabler_hash, label = "Heading") {
                 pushUndo()
-                body = if (body.isEmpty() || body.endsWith("
-")) "$body# " else "$body
-# "
+                body = if (body.isEmpty() || body.endsWith("\n")) "$body# " else "$body\n# "
             }
             ToolbarChip(iconRes = R.drawable.ic_tabler_list, label = "Bullet") {
                 pushUndo()
-                body = if (body.isEmpty() || body.endsWith("
-")) "$body• " else "$body
-• "
+                body = if (body.isEmpty() || body.endsWith("\n")) "$body• " else "$body\n• "
             }
             ToolbarChip(iconRes = R.drawable.ic_tabler_quote, label = "Quote") {
                 pushUndo()
-                body = if (body.isEmpty() || body.endsWith("
-")) "$body> " else "$body
-> "
+                body = if (body.isEmpty() || body.endsWith("\n")) "$body> " else "$body\n> "
             }
             ToolbarChip(iconRes = R.drawable.ic_tabler_separator_horizontal, label = "Divider") {
                 pushUndo()
-                body = "$body
-──────────
-"
+                body = "$body\n──────────\n"
             }
             ToolbarChip(iconRes = R.drawable.ic_tabler_clock, label = "Time") {
                 pushUndo()
                 val stamp = SimpleDateFormat("MMM d, yyyy · HH:mm", Locale.US).format(Date())
-                body = if (body.isEmpty()) stamp else "$body
-$stamp"
+                body = if (body.isEmpty()) stamp else "$body\n$stamp"
             }
             ToolbarChip(iconRes = R.drawable.ic_tabler_tag, label = "Tag") {
                 showTagDialog = true

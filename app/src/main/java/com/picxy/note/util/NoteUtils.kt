@@ -78,26 +78,19 @@ object NoteUtils {
     ): String {
         return buildString {
             if (title.isNotBlank()) {
-                append("# ").append(title.trim()).append("
-
-")
+                append("# ").append(title.trim()).append("\n\n")
             }
             if (tags.isNotEmpty()) {
-                append(tags.joinToString(" ") { "#$it" }).append("
-
-")
+                append(tags.joinToString(" ") { "#$it" }).append("\n\n")
             }
             if (body.isNotBlank()) {
-                append(body.trim()).append("
-")
+                append(body.trim()).append("\n")
             }
             if (checklist.isNotEmpty()) {
-                if (body.isNotBlank()) append("
-")
+                if (body.isNotBlank()) append("\n")
                 checklist.forEach { item ->
                     val box = if (item.checked) "[x]" else "[ ]"
-                    append("- ").append(box).append(" ").append(item.text).append("
-")
+                    append("- ").append(box).append(" ").append(item.text).append("\n")
                 }
             }
         }.trim()
