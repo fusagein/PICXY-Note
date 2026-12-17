@@ -85,22 +85,23 @@ jobs:
       - name: Prepare Release Artifacts
         run: |
           mkdir -p release-apks
-          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Note-v1.0.0-release.apk
-          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Note-v1.0.0-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Note-v1.1.0-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Note-v1.1.0-debug.apk
 
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: PICXY-Note-v1.0.0-APKs
+          name: PICXY-Note-v1.1.0-APKs
           path: release-apks/*.apk
 
-      - name: Publish GitHub Release v1.0.0
+      - name: Publish GitHub Release v1.1.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: "PICXY Note v1.0.0 — Minimalist Native Android Notes (PICXY Suite)"
+          tag_name: v1.1.0
+          name: "PICXY Note v1.1.0 — Minimalist Native Android Notes (PICXY Suite)"
           body: |
-            ## PICXY Note v1.0.0 (PICXY Suite · Productivity)
+            ## PICXY Note v1.1.0 (PICXY Suite · Productivity)
+            - **Liquid Glass Retheme (PICXY Suite)**: New Liquid Glass design language ([Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)) + new PICXY color palette (`#080808` → `#F4F4F0`).
             - 100% Native Android (Kotlin + Jetpack Compose + SQLite)
             - Pure OLED Black & White Minimalist UI + Bundled Inter Typography + 100% Tabler Icons
             - Folders, Tags, Pinning, Archive, Trash Recovery, Multi-Select Batch Actions, Grid & List Views
@@ -108,9 +109,9 @@ jobs:
             - 4-Digit Passcode Note Lock (SHA-256)
             - Export Markdown (`.md`), Share Text, and Full JSON Backup & Restore
 
-            **Install:** Download `PICXY-Note-v1.0.0-release.apk` (signed & R8 minified).
+            **Install:** Download `PICXY-Note-v1.1.0-release.apk` (signed & R8 minified).
           files: |
-            release-apks/PICXY-Note-v1.0.0-release.apk
-            release-apks/PICXY-Note-v1.0.0-debug.apk
+            release-apks/PICXY-Note-v1.1.0-release.apk
+            release-apks/PICXY-Note-v1.1.0-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
