@@ -10,6 +10,7 @@ Part of the **PICXY Suite** (`Productivity`) — a 100% native minimalist Androi
 - **4-Digit Passcode Note Lock** (SHA-256 salted hash)
 - **Export & Share** (`.md`, `.txt`) + **Full JSON Backup & Restore**
 - Complete Settings Control Center
+- **Duplicate note** — one-tap copy from the actions sheet
 
 ---
 
@@ -24,3 +25,15 @@ Part of the **PICXY Suite** (`Productivity`) — a 100% native minimalist Androi
 | Primary White | `#F4F4F0` |
 | Secondary White | `#EDEDE8` |
 | Soft White | `#E3E3DC` |
+
+## 🏗 Architecture
+Room (SQLite) persistence with a Compose editor/home; markdown & checklist serialization in `NoteUtils` (unit-tested).
+
+## 🔐 Permissions
+- `None (no sensitive permissions)`
+
+All permissions are requested at runtime with an explanation; nothing is uploaded — every operation is local to the device.
+
+## ✅ Testing
+- `./gradlew testDebugUnitTest` — markdown serialization & checklist parsing — pure JVM, no device needed.
+- CI on every push: debug + release assemble, `bundleRelease`, non-blocking osv-scanner dependency report, and SHA-256 checksums published with the GitHub release.

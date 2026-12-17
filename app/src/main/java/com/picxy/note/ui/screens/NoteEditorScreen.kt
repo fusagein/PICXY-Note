@@ -654,6 +654,22 @@ fun NoteEditorScreen(
                 }
 
                 SheetActionRow(
+                    iconRes = R.drawable.ic_tabler_copy,
+                    label = "Duplicate Note"
+                ) {
+                    showMoreSheet = false
+                    val now = System.currentTimeMillis()
+                    val copy = buildCurrentEntity(now).copy(
+                        id = 0L,
+                        title = if (title.isBlank()) "Untitled" else "$title (copy)"
+                    )
+                    onAutoSave(copy)
+                    android.widget.Toast
+                        .makeText(context, "Note duplicated \u2014 find it in All Notes", android.widget.Toast.LENGTH_SHORT)
+                        .show()
+                }
+
+                SheetActionRow(
                     iconRes = R.drawable.ic_tabler_trash,
                     label = "Move to Trash"
                 ) {
