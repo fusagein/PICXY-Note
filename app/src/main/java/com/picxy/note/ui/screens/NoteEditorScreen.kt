@@ -58,6 +58,12 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import com.picxy.note.R
 import com.picxy.note.data.NoteEntity
 import com.picxy.note.data.NoteFolder
@@ -183,13 +189,22 @@ fun NoteEditorScreen(
         }
     }
 
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .navigationBarsPadding()
+            .imePadding()
+    ) {
+        val glassBackdrop = rememberLayerBackdrop {
+            drawRect(PicxyColors.PureBlack)
+            drawContent()
+        }
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .layerBackdrop(glassBackdrop)
             .background(PicxyColors.PureBlack)
             .statusBarsPadding()
-            .navigationBarsPadding()
-            .imePadding()
     ) {
         // Minimal Top Toolbar
         Row(
@@ -471,19 +486,25 @@ fun NoteEditorScreen(
             Spacer(modifier = Modifier.height(48.dp))
         }
 
-        // Bottom Keyboard-Aware Formatting & Action Dock
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(PicxyColors.Hairline)
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(PicxyColors.PureBlack)
-                .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+        // Bottom Keyboard-Aware Formatting & Action Dock (Liquid Glass overlay below)
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .align(Alignment.BottomCenter)
+            .drawBackdrop(
+                backdrop = glassBackdrop,
+                shape = { RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp) },
+                effects = {
+                    vibrancy()
+                    blur(6f.dp.toPx())
+                    lens(14f.dp.toPx(), 26f.dp.toPx())
+                },
+                onDrawSurface = { drawRect(PicxyColors.PureBlack.copy(alpha = 0.55f)) }
+            )
+            .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
